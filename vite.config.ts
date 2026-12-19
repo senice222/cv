@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  base: '/cv/',
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        anonymous: 'anonymous/index.html',
+        man: 'man/index.html',
+        windowsCv: 'windows/index.html',
+        windowsCvLegacy: 'windows/cv/index.html',
+        doomCv: 'doom/index.html',
+      },
+    },
+  },
+});
